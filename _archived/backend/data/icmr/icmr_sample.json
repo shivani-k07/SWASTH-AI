@@ -1,0 +1,52 @@
+{
+  "guidelines": [
+    {
+      "title": "Management of Fever with Rash in Children",
+      "section": "Pediatric Fever",
+      "source": "ICMR Standard Treatment Guidelines",
+      "page": 12,
+      "url": "https://www.icmr.gov.in/guidelines.html",
+      "text": "Fever with rash in a child requires assessment for measles, chickenpox, viral exanthem, and bacterial sepsis. Assess vaccination status, hydration, and danger signs such as lethargy, poor feeding, breathing difficulty, or non-blanching rash. Refer urgently if any danger sign is present."
+    },
+    {
+      "title": "Acute Respiratory Infection - Severe",
+      "section": "Chest Pain and Breathlessness",
+      "source": "ICMR Standard Treatment Guidelines",
+      "page": 34,
+      "url": "https://www.icmr.gov.in/guidelines.html",
+      "text": "Chest pain with breathlessness, especially with sweating, radiation to arm/jaw, or syncope, is a medical emergency. Activate emergency services (108) immediately. Do not delay referral for investigation."
+    },
+    {
+      "title": "Acute Diarrheal Disease",
+      "section": "Dehydration",
+      "source": "ICMR Standard Treatment Guidelines",
+      "page": 51,
+      "url": "https://www.icmr.gov.in/guidelines.html",
+      "text": "Oral rehydration with ORS is the mainstay for mild to moderate dehydration. Danger signs include lethargy, sunken eyes, no urine for 6+ hours, and inability to drink. These require urgent referral and IV fluids."
+    },
+    {
+      "title": "Pregnancy and Abdominal Pain",
+      "section": "Obstetric Danger Signs",
+      "source": "ICMR Standard Treatment Guidelines",
+      "page": 78,
+      "url": "https://www.icmr.gov.in/guidelines.html",
+      "text": "Any abdominal pain in a woman of reproductive age must consider pregnancy. Vaginal bleeding with pain, especially in early pregnancy, requires urgent evaluation for ectopic pregnancy. Refer immediately if shock Signs present."
+    },
+    {
+      "title": "Neonatal and Infant Fever",
+      "section": "Young Infant Care",
+      "source": "ICMR Standard Treatment Guidelines",
+      "page": 9,
+      "url": "https://www.icmr.gov.in/guidelines.html",
+      "text": "Fever in an infant under 2 months is a danger sign requiring urgent referral. Assess for poor feeding, lethargy, fast breathing, and hypothermia. Do not manage at home without medical evaluation."
+    },
+    {
+      "title": "Common Cold and Cough",
+      "section": "Routine Care",
+      "source": "ICMR Standard Treatment Guidelines",
+      "page": 3,
+      "url": "https://www.icmr.gov.in/guidelines.html",
+      "text": "Mild cough and cold without danger signs can be managed with rest, adequate fluids, and symptomatic care. Seek care if fever persists beyond 3 days, breathing difficulty develops, or the patient becomes lethargic."
+    }
+  ]
+}

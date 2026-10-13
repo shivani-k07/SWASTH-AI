@@ -1,8 +1,8 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# dependencies
-/node_modules
-/.pnp
+# dependencies — everywhere in the repo
+node_modules/
+.pnp
 .pnp.*
 .yarn/*
 !.yarn/patches
@@ -13,8 +13,8 @@
 # testing
 /coverage
 
-# next.js
-/.next/
+# next.js build output — everywhere in the repo
+.next/
 /out/
 
 # production
@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# archived / experimental — exclude large generated dirs
+_archived/backend/venv/
+_archived/**/__pycache__/
+_archived/**/*.pyc
+**/next.err
+**/next.log

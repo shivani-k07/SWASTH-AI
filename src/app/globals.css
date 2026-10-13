@@ -1,26 +1,143 @@
 @import "tailwindcss";
 
+/* ---- Legacy tokens (kept so /studio stays unchanged) ---- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f8f9;
+  --foreground: #18181b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jbmono), ui-monospace, SFMono-Regular, monospace;
+  --font-deva: var(--font-devanagari), var(--font-inter), sans-serif;
+  --font-serif: var(--font-serif4), "Source Serif 4", Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ---- SWASTH AI marketing palette (navy + butter yellow, WCAG-checked) ---- */
+@theme {
+  --color-ink: #050b18;        /* page base */
+  --color-navy: #0a1730;       /* hero bg */
+  --color-surface: #122340;    /* cards */
+  --color-line: #1d3358;       /* hairline borders */
+  --color-butter: #ffd65c;     /* primary accent (AA text on navy) */
+  --color-butter-soft: #ffe08a;
+  --color-butter-deep: #e8be3f;
+  --color-butter-tint: #fff3c4;/* pale highlight for quote spans */
+  --color-paper: #eef2f9;      /* headings / body */
+  --color-muted: #93a2bf;      /* secondary copy (AA) */
+  --color-muted-dim: #6e7f9e;  /* icons / borders only — never body text */
+  --color-verified: #2dd4bf;   /* grounded / verified */
+  --color-lost: #ff7a6b;       /* removed / lost */
+  --color-lost-deep: #f2545b;
+}
+
+html {
+  background: var(--color-ink);
+  color-scheme: dark;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ink);
+  color: var(--color-foreground);
+}
+
+::selection {
+  background: var(--color-butter);
+  color: var(--color-ink);
+}
+
+/* ---- Landing utilities ---- */
+@layer utilities {
+  .text-gradient-butter {
+    background-image: linear-gradient(100deg, #fff3c4 0%, #ffd65c 45%, #e8be3f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glass {
+    background: linear-gradient(160deg, rgba(29, 51, 88, 0.5) 0%, rgba(10, 23, 48, 0.32) 100%);
+    border: 1px solid rgba(147, 162, 191, 0.14);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .rim-butter {
+    box-shadow: 0 0 0 1px rgba(255, 214, 92, 0.25), 0 24px 60px -30px rgba(255, 214, 92, 0.35);
+  }
+
+  .grid-fade {
+    background-image: linear-gradient(rgba(147, 162, 191, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(147, 162, 191, 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+
+  .sheen {
+    position: relative;
+    overflow: hidden;
+  }
+  .sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-120%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .sheen:hover::after {
+    transform: translateX(120%);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 34s linear infinite;
+  }
+}
+
+/* The studio is a light surface inside a dark-branded shell; native controls
+   (select, textarea, audio, scrollbars) must follow the light scheme. */
+.scheme-light {
+  color-scheme: light;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes aurora {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.5; }
+  33% { transform: translate(3%, -5%) scale(1.1); opacity: 0.72; }
+  66% { transform: translate(-4%, 3%) scale(1.04); opacity: 0.46; }
+}
+@keyframes breathe {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.06); }
+}
+@keyframes microshake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-aurora { animation: aurora 20s ease-in-out infinite; }
+.animate-breathe { animation: breathe 6s ease-in-out infinite; }
+.animate-microshake { animation: microshake 0.2s ease-in-out 2; }
+.animate-float-y { animation: float-y 2.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora, .animate-breathe, .animate-microshake, .marquee-track {
+    animation: none !important;
+  }
+  html { scroll-behavior: auto; }
 }

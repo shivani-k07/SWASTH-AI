@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0a0e17;
+  --foreground: #e6edf3;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.urgency-emergency {
+  background: #dc2626;
+}
+.urgency-urgent {
+  background: #d97706;
+}
+.urgency-routine {
+  background: #16a34a;
+}
